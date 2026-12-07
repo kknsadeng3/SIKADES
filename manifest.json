@@ -1,0 +1,19 @@
+{
+  "name": "SIKADES - KKN 41 UNPAND",
+  "short_name": "SIKADES",
+  "description": "Sistem Informasi Keuangan Desa - KKN 41 UNPAND",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102a43",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
