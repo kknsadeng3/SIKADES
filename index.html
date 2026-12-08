@@ -129,6 +129,80 @@ input,select,textarea{min-width:0;max-width:100%}
   .row-actions button{min-height:36px;padding:7px 8px}
 }
 
+
+/* Mobile application layout and navigation */
+.sidebar-backdrop{display:none}
+@media(max-width:700px){
+  #mainApp.app{display:block!important;width:100%;max-width:100%;min-height:100dvh;overflow-x:hidden}
+  #mainApp .main{display:block;width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  #mainApp .sidebar{position:fixed;inset:0 auto 0 0;width:min(290px,84vw);height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-105%);left:0;z-index:30;padding:18px 14px calc(22px + env(safe-area-inset-bottom));transition:transform .22s ease}
+  #mainApp .sidebar.open{transform:translateX(0);left:0}
+  .sidebar-backdrop.active{display:block;position:fixed;inset:0;z-index:29;border:0;border-radius:0;background:rgba(7,23,39,.56);padding:0;min-height:100vh}
+  #mainApp .topbar{position:sticky;top:0;z-index:20;width:100%;height:58px;padding:0 12px;gap:8px}
+  #mainApp .topbar>div:first-child{min-width:0;flex:1}
+  #mainApp .topbar strong{font-size:14px;max-width:55vw}
+  #mainApp .mobile-menu{display:inline-flex;flex:0 0 40px;width:40px;height:40px;align-items:center;justify-content:center;padding:0}
+  #mainApp .top-actions{flex:0 0 auto;min-width:0}
+  #mainApp .top-actions #today{font-size:10px!important;max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mainApp .content{width:100%;max-width:100%;padding:13px 11px calc(30px + env(safe-area-inset-bottom));margin:0}
+  #mainApp .notice{font-size:10px;line-height:1.5;padding:10px;margin-bottom:12px}
+  #mainApp .page{width:100%;min-width:0}
+  #mainApp .page-head{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px}
+  #mainApp .page-head h1{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+  #mainApp .page-head p{font-size:11px;line-height:1.45}
+  #mainApp .page-head>.btn,#mainApp .page-head>.actions{width:100%}
+  #mainApp .page-head .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #mainApp .page-head .actions .btn{width:100%;min-width:0;padding:9px 6px;font-size:10px;white-space:normal}
+  #mainApp .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  #mainApp .stat{padding:10px;min-width:0}
+  #mainApp .stat-top{font-size:10px;gap:4px}
+  #mainApp .stat strong{font-size:clamp(13px,4vw,17px);line-height:1.3;overflow-wrap:anywhere}
+  #mainApp .stat small{font-size:9px;line-height:1.35}
+  #mainApp .grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  #mainApp .panel{padding:11px;margin-bottom:10px;border-radius:10px;min-width:0}
+  #mainApp .panel-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+  #mainApp .panel-head h3{font-size:12px;line-height:1.4}
+  #mainApp .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+  #mainApp .toolbar input,#mainApp .toolbar select{width:100%;max-width:none;min-height:42px;font-size:16px}
+  #mainApp .form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #mainApp .field.full{grid-column:auto}
+  #mainApp .field input,#mainApp .field select,#mainApp .field textarea{width:100%;min-height:42px;font-size:16px}
+  #mainApp .actions{display:flex;flex-wrap:wrap;gap:7px}
+  #mainApp .btn{min-height:40px;line-height:1.25;white-space:normal}
+  #mainApp .table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  #mainApp .table-wrap table{min-width:620px;font-size:10px}
+  #mainApp .table-wrap th,#mainApp .table-wrap td{padding:8px 7px}
+  #mainApp .responsive-data-table{display:block!important;width:100%!important;min-width:0!important;white-space:normal!important;border-collapse:separate!important;border-spacing:0 8px!important}
+  #mainApp .responsive-data-table thead{display:none!important}
+  #mainApp .responsive-data-table tbody{display:grid!important;gap:8px!important;width:100%}
+  #mainApp .responsive-data-table tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #132b4308}
+  #mainApp .responsive-data-table tbody td{display:flex!important;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;min-width:0;padding:8px 9px!important;border-bottom:1px solid #edf1f5!important;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere;font-size:10px}
+  #mainApp .responsive-data-table tbody td:last-child{border-bottom:0!important}
+  #mainApp .responsive-data-table tbody td:before{content:attr(data-label);flex:0 0 36%;max-width:36%;text-align:left;color:var(--muted);font-size:9px;font-weight:750;overflow-wrap:anywhere}
+  #mainApp .responsive-data-table tbody td.row-actions{justify-content:flex-end;flex-wrap:wrap}
+  #mainApp .responsive-data-table tbody td.row-actions:before{margin-right:auto}
+  #mainApp .table-wrap:has(.responsive-data-table){overflow:visible}
+  #mainApp .activity-detail-card .table-wrap{overflow-x:auto}
+  #mainApp .activity-detail-card table{display:table!important;width:max-content!important;min-width:600px!important;white-space:normal!important}
+  #mainApp .activity-detail-card table thead{display:table-header-group!important}
+  #mainApp .activity-detail-card table tbody{display:table-row-group!important}
+  #mainApp .activity-detail-card table tr{display:table-row!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  #mainApp .activity-detail-card table th,#mainApp .activity-detail-card table td{display:table-cell!important;width:auto!important;text-align:left!important}
+  #mainApp .activity-detail-card table td:before{content:none!important}
+  #mainApp .modal{padding:8px;align-items:end}
+  #mainApp .modal-box{width:100%;max-width:100%;max-height:92dvh;padding:15px;border-radius:14px 14px 8px 8px}
+  #mainApp .footer-note{font-size:9px}
+}
+@media(max-width:380px){
+  #mainApp .content{padding-left:8px;padding-right:8px}
+  #mainApp .cards{gap:6px}
+  #mainApp .stat{padding:8px}
+  #mainApp .stat strong{font-size:13px}
+  #mainApp .page-head .actions{grid-template-columns:minmax(0,1fr)}
+  #mainApp .topbar{padding:0 8px}
+  #mainApp .topbar strong{max-width:48vw}
+}
+
 </style></head>
 <body><div id="loginScreen" class="login-screen"><div class="login-card"><div class="login-brand"><div class="brand-icon">🏛️</div><h1>SIKADES</h1><p style="font-weight:800;color:#2673b8;letter-spacing:1.2px;margin:3px 0 7px">KKN 41 UNPAND</p><p id="loginSubtitle">Sistem Informasi Keuangan Desa</p></div><form id="loginForm"><div id="firstAccountFields" class="hidden"><div class="field"><label>Nama Lengkap</label><input id="firstAccountName" autocomplete="name" placeholder="Masukkan nama lengkap"></div></div><div class="field"><label>Username</label><input id="loginUsername" autocomplete="username" required placeholder="Masukkan username"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan password"></div><div id="loginError" class="login-error"></div><button class="btn" id="loginSubmit" type="submit">Masuk ke Aplikasi</button></form><form id="registerForm" class="hidden"><div class="field"><label>Nama Lengkap</label><input id="registerName" autocomplete="name" required placeholder="Masukkan nama lengkap"></div><div class="field"><label>Username</label><input id="registerUsername" autocomplete="username" required minlength="3" maxlength="30" placeholder="Buat username"></div><div class="field"><label>Password</label><input id="registerPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Buat password (minimal 6 karakter)"></div><div class="field"><label>Konfirmasi Password</label><input id="registerConfirm" type="password" autocomplete="new-password" required minlength="6" placeholder="Ulangi password"></div><div id="registerError" class="login-error"></div><button class="btn green" type="submit">Daftar Akun</button></form><button type="button" class="btn secondary" id="registerToggle" style="width:100%;margin-top:10px">Belum punya akun? Daftar Akun</button><div id="firstSetupHint" class="muted" style="font-size:10px;margin-top:14px;text-align:center"></div></div></div><div class="app" id="mainApp" style="display:none">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">🏛️</div><div><b>SIKADES</b><small>KKN 41 UNPAND</small></div></div>
@@ -143,7 +217,7 @@ input,select,textarea{min-width:0;max-width:100%}
 <button data-page="audit"><span class="ico">◉</span>Riwayat Aktivitas</button><button data-page="users" id="usersNav"><span class="ico">♙</span>Pengguna & Akun</button>
 </nav></div>
 <div><div class="nav-label">PENGELOLAAN DATA</div><nav class="nav"><button data-action="backup"><span class="ico">⬇</span>Cadangkan Data</button><button data-action="restore"><span class="ico">⬆</span>Pulihkan Data</button><button data-action="reset"><span class="ico">↻</span>Reset Aplikasi</button></nav></div>
-<div class="user-strip"><b id="currentUserName">Pengguna</b><small id="currentUserRole">Peran</small><br><button onclick="logout()">Keluar</button></div><div class="side-foot">SIKADES · KKN 41 UNPAND 2026<br>Mode penyimpanan lokal perangkat</div></aside>
+<div class="user-strip"><b id="currentUserName">Pengguna</b><small id="currentUserRole">Peran</small><br><button onclick="logout()">Keluar</button></div><div class="side-foot">SIKADES · KKN 41 UNPAND 2026<br>Mode penyimpanan lokal perangkat</div></aside><button type="button" id="sidebarBackdrop" class="sidebar-backdrop" aria-label="Tutup menu"></button>
 <main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:11px"><button class="btn secondary mobile-menu" id="menuToggle">☰</button><strong id="topTitle">Dashboard</strong></div><div class="top-actions"><span class="local-tag">● TERSIMPAN DI PERANGKAT INI</span><span style="font-size:11px;color:#74879a" id="today"></span></div></header>
 <div class="content"><div class="notice"><b>Mode tanpa akun & database online.</b> Data disimpan di browser perangkat ini. Data tidak otomatis tersinkron ke perangkat lain. Gunakan menu Cadangkan Data untuk menyimpan salinan file secara berkala.</div>
 <section id="page-dashboard" class="page"><div class="page-head"><div><h1>Dashboard Keuangan</h1><p>Ringkasan kondisi keuangan organisasi Anda.</p></div><button class="btn" onclick="openModal('transaction')">＋ Tambah Transaksi</button></div>
@@ -164,10 +238,13 @@ input,select,textarea{min-width:0;max-width:100%}
 const KEY='sikades_local_v1';
 const USERS_KEY='sikades_users_v1',SESSION_KEY='sikades_session_v1',ACTIVITY_KEY='sikades_last_activity_v1';
 const IDLE_LIMIT=20*60*1000;
-let idleTimer=null,lastActivityWrite=0;
-function recordActivity(){if(!currentUser)return;const now=Date.now();if(now-lastActivityWrite>5000){localStorage.setItem(ACTIVITY_KEY,String(now));lastActivityWrite=now}clearTimeout(idleTimer);idleTimer=setTimeout(checkIdleTimeout,Math.max(0,IDLE_LIMIT-(now-Number(localStorage.getItem(ACTIVITY_KEY)||now))))}
-function checkIdleTimeout(){if(!currentUser)return;const last=Number(localStorage.getItem(ACTIVITY_KEY)||Date.now()),remaining=IDLE_LIMIT-(Date.now()-last);if(remaining<=0){localStorage.removeItem(SESSION_KEY);localStorage.removeItem(ACTIVITY_KEY);clearTimeout(idleTimer);showLogin();document.getElementById('loginError').textContent='Sesi berakhir karena tidak ada aktivitas selama 20 menit. Silakan masuk kembali.';return}idleTimer=setTimeout(checkIdleTimeout,remaining)}
-function startIdleLogout(){clearTimeout(idleTimer);lastActivityWrite=Number(localStorage.getItem(ACTIVITY_KEY)||Date.now());document.addEventListener('pointerdown',recordActivity,{passive:true});document.addEventListener('keydown',recordActivity);document.addEventListener('scroll',recordActivity,{passive:true});document.addEventListener('touchstart',recordActivity,{passive:true});document.addEventListener('mousemove',recordActivity,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')recordActivity()});checkIdleTimeout()}
+let idleTimer=null,lastActivityAt=0,lastActivityWrite=0,idleListenersInstalled=false;
+function persistActivity(now){localStorage.setItem(ACTIVITY_KEY,String(now));lastActivityWrite=now}
+function scheduleIdleCheck(){clearTimeout(idleTimer);if(!currentUser)return;const remaining=IDLE_LIMIT-(Date.now()-lastActivityAt);if(remaining<=0){checkIdleTimeout();return}idleTimer=setTimeout(checkIdleTimeout,remaining+80)}
+function recordActivity(){if(!currentUser)return;const now=Date.now();lastActivityAt=now;if(now-lastActivityWrite>=1000)persistActivity(now);scheduleIdleCheck()}
+function expireSession(){clearTimeout(idleTimer);localStorage.removeItem(SESSION_KEY);localStorage.removeItem(ACTIVITY_KEY);currentUser=null;showLogin();document.getElementById('loginError').textContent='Sesi berakhir karena tidak ada aktivitas selama 20 menit. Silakan masuk kembali.'}
+function checkIdleTimeout(){if(!currentUser)return;const stored=Number(localStorage.getItem(ACTIVITY_KEY)||0);if(stored>lastActivityAt)lastActivityAt=stored;if(!lastActivityAt)lastActivityAt=Date.now();if(Date.now()-lastActivityAt>=IDLE_LIMIT){expireSession();return}scheduleIdleCheck()}
+function startIdleLogout(){clearTimeout(idleTimer);const stored=Number(localStorage.getItem(ACTIVITY_KEY)||0);lastActivityAt=stored||Date.now();lastActivityWrite=stored;if(!stored)persistActivity(lastActivityAt);if(!idleListenersInstalled){document.addEventListener('pointerdown',recordActivity,{passive:true});document.addEventListener('keydown',recordActivity);document.addEventListener('scroll',recordActivity,{passive:true});document.addEventListener('touchstart',recordActivity,{passive:true});document.addEventListener('mousemove',recordActivity,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkIdleTimeout()});window.addEventListener('focus',checkIdleTimeout);window.addEventListener('storage',e=>{if(e.key===ACTIVITY_KEY&&e.newValue){const value=Number(e.newValue)||0;if(value>lastActivityAt){lastActivityAt=value;lastActivityWrite=value;scheduleIdleCheck()}}if(e.key===SESSION_KEY&&!e.newValue&&currentUser){currentUser=null;clearTimeout(idleTimer);showLogin()}});idleListenersInstalled=true}checkIdleTimeout()}
 let currentUser=null;
 const fresh=()=>({org:{name:'Organisasi Saya',type:'Organisasi Masyarakat',village:'',district:'',regency:'',province:''},transactions:[],activities:[],budgets:[],dues:[],members:[],audit:[],bookClosings:[]});
 let data=load(),editing=null,formType='';
@@ -184,10 +261,13 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function table(headers,rows,empty='Belum ada data.'){if(!rows.length)return '<div class="empty">'+empty+'</div>';const labeledRows=rows.map(row=>{let i=0;return row.replace(/<td(?=[\\s>])/g,()=>'<td data-label="'+esc(headers[i++]||'')+'"')});return '<table class="responsive-data-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+labeledRows.join('')+'</tbody></table>'}
 function stat(label,value,icon,sub){return '<div class="card stat"><div class="stat-top"><span>'+label+'</span><span class="stat-icon">'+icon+'</span></div><strong>'+value+'</strong><small>'+sub+'</small></div>'}
 const PAGE_KEY='sikades_last_page_v1';
-function showPage(p){localStorage.setItem(PAGE_KEY,p);document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let title={dashboard:'Dashboard',transactions:'Transaksi',cash:'Kas & Bank',activities:'Kegiatan & Anggaran',members:'Anggota',dues:'Iuran Kas',reports:'Laporan',audit:'Riwayat Aktivitas',users:'Pengguna & Akun'}[p];document.getElementById('topTitle').textContent=title;document.getElementById('sidebar').classList.remove('open');renderAll()}
+function showPage(p){localStorage.setItem(PAGE_KEY,p);document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let title={dashboard:'Dashboard',transactions:'Transaksi',cash:'Kas & Bank',activities:'Kegiatan & Anggaran',members:'Anggota',dues:'Iuran Kas',reports:'Laporan',audit:'Riwayat Aktivitas',users:'Pengguna & Akun'}[p];document.getElementById('topTitle').textContent=title;setSidebarOpen(false);renderAll()}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.action==='backup')backup();if(b.dataset.action==='restore')document.getElementById('restoreFile').click();if(b.dataset.action==='reset')resetApp()}));
-document.getElementById('menuToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function setSidebarOpen(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('sidebarBackdrop')?.classList.toggle('active',open)}
+document.getElementById('menuToggle').onclick=()=>setSidebarOpen(!document.getElementById('sidebar').classList.contains('open'));
+document.getElementById('sidebarBackdrop')?.addEventListener('click',()=>setSidebarOpen(false));
+window.addEventListener('resize',()=>{if(currentUser)setAppLayout();if(window.innerWidth>700)setSidebarOpen(false)});
 document.getElementById('restoreFile').onchange=restore;
 document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 function renderAll(){renderUsers();renderDashboard();renderTransactions();renderCash();renderActivities();renderMembers();renderDues();renderReports();renderAudit()}
@@ -225,10 +305,11 @@ function renderUsers(){let users=readUsers();document.getElementById('usersTable
 function readUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY))||[]}catch(e){return[]}}
 function writeUsers(users){localStorage.setItem(USERS_KEY,JSON.stringify(users))}
 async function digestPassword(p){const bytes=new TextEncoder().encode(p);const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('')}
-function showLogin(){currentUser=null;document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').classList.remove('hidden');let first=readUsers().length===0;document.getElementById('loginSubtitle').textContent=first?'Buat akun pengguna pertama':'Masuk atau daftar akun SIKADES';document.getElementById('loginSubmit').textContent=first?'Buat Akun':'Masuk ke Aplikasi';document.getElementById('firstSetupHint').textContent=first?'Buat akun pengguna pertama untuk masuk ke aplikasi. Password minimal 6 karakter.':'Masuk menggunakan username dan password. Semua pengguna menggunakan halaman login yang sama.';document.getElementById('loginError').textContent='';document.getElementById('registerError').textContent='';document.getElementById('loginForm').dataset.setup=first?'1':'0';document.getElementById('firstAccountFields').classList.toggle('hidden',!first);document.getElementById('firstAccountName').required=first;document.getElementById('loginForm').classList.remove('hidden');document.getElementById('registerForm').classList.add('hidden');document.getElementById('registerToggle').classList.toggle('hidden',first);document.getElementById('registerToggle').textContent='Belum punya akun? Daftar Akun'}
+function showLogin(){clearTimeout(idleTimer);currentUser=null;document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarBackdrop')?.classList.remove('active');document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').classList.remove('hidden');let first=readUsers().length===0;document.getElementById('loginSubtitle').textContent=first?'Buat akun pengguna pertama':'Masuk atau daftar akun SIKADES';document.getElementById('loginSubmit').textContent=first?'Buat Akun':'Masuk ke Aplikasi';document.getElementById('firstSetupHint').textContent=first?'Buat akun pengguna pertama untuk masuk ke aplikasi. Password minimal 6 karakter.':'Masuk menggunakan username dan password. Semua pengguna menggunakan halaman login yang sama.';document.getElementById('loginError').textContent='';document.getElementById('registerError').textContent='';document.getElementById('loginForm').dataset.setup=first?'1':'0';document.getElementById('firstAccountFields').classList.toggle('hidden',!first);document.getElementById('firstAccountName').required=first;document.getElementById('loginForm').classList.remove('hidden');document.getElementById('registerForm').classList.add('hidden');document.getElementById('registerToggle').classList.toggle('hidden',first);document.getElementById('registerToggle').textContent='Belum punya akun? Daftar Akun'}
 async function loginSubmit(e){e.preventDefault();let username=document.getElementById('loginUsername').value.trim(),password=document.getElementById('loginPassword').value,err=document.getElementById('loginError');err.textContent='';let users=readUsers(),setup=document.getElementById('loginForm').dataset.setup==='1';if(!username||!password){err.textContent='Username dan password wajib diisi.';return}if(setup){let name=document.getElementById('firstAccountName').value.trim();if(!name){err.textContent='Nama lengkap wajib diisi.';return}if(password.length<6){err.textContent='Password minimal 6 karakter.';return}let user={id:id(),username,name,role:'Pengguna',passwordHash:await digestPassword(password),active:true};writeUsers([user]);users=[user];log('Membuat akun pertama',username)}else{let user=users.find(u=>u.username.toLowerCase()===username.toLowerCase()&&u.active!==false);if(!user||user.passwordHash!==await digestPassword(password)){err.textContent='Username atau password salah.';return}currentUser=user}if(setup)currentUser=users[0];localStorage.setItem(SESSION_KEY,currentUser.id);localStorage.setItem(ACTIVITY_KEY,String(Date.now()));document.getElementById('loginPassword').value='';enterApp()}
-function enterApp(){let u=currentUser;if(!u){showLogin();return}document.getElementById('loginScreen').classList.add('hidden');document.getElementById('mainApp').style.display='grid';document.getElementById('currentUserName').textContent=u.name||u.username;document.getElementById('currentUserRole').textContent='Akses pengguna';document.getElementById('usersNav').classList.remove('hidden');let lastPage=localStorage.getItem(PAGE_KEY)||'dashboard';let validPages=['dashboard','transactions','cash','activities','members','dues','reports','audit','users'];showPage(validPages.includes(lastPage)?lastPage:'dashboard');startIdleLogout()}
-function logout(){clearTimeout(idleTimer);localStorage.removeItem(SESSION_KEY);localStorage.removeItem(ACTIVITY_KEY);showLogin()}
+function setAppLayout(){document.getElementById('mainApp').style.display=window.matchMedia('(max-width:700px)').matches?'block':'grid'}
+function enterApp(){let u=currentUser;if(!u){showLogin();return}document.getElementById('loginScreen').classList.add('hidden');setAppLayout();document.getElementById('currentUserName').textContent=u.name||u.username;document.getElementById('currentUserRole').textContent='Akses pengguna';document.getElementById('usersNav').classList.remove('hidden');let lastPage=localStorage.getItem(PAGE_KEY)||'dashboard';let validPages=['dashboard','transactions','cash','activities','members','dues','reports','audit','users'];showPage(validPages.includes(lastPage)?lastPage:'dashboard');startIdleLogout()}
+function logout(){clearTimeout(idleTimer);localStorage.removeItem(SESSION_KEY);localStorage.removeItem(ACTIVITY_KEY);currentUser=null;showLogin()}
 async function addUser(){let username=prompt('Username pengguna baru (tanpa spasi):');if(!username)return;username=username.trim();if(!/^[a-zA-Z0-9._-]{3,30}$/.test(username)){alert('Username harus 3–30 karakter dan hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.');return}let users=readUsers();if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){alert('Username sudah digunakan.');return}let name=prompt('Nama pengguna:')||username;let password=prompt('Buat password (minimal 6 karakter):');if(!password||password.length<6){alert('Password minimal 6 karakter.');return}users.push({id:id(),username,name,role:'Pengguna',passwordHash:await digestPassword(password),active:true});writeUsers(users);log('Menambahkan pengguna',username);save();renderUsers();alert('Akun pengguna berhasil dibuat di perangkat ini.')}
 function removeUser(uid){let users=readUsers(),target=users.find(u=>u.id===uid);if(!target)return;if(!confirm('Hapus akun '+target.username+'?'))return;writeUsers(users.filter(u=>u.id!==uid));log('Menghapus akun pengguna',target.username);save();renderUsers()}
 document.getElementById('loginForm').addEventListener('submit',loginSubmit);
