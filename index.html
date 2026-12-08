@@ -95,6 +95,40 @@ input,select,textarea{min-width:0;max-width:100%}
   .content{padding-left:22px;padding-right:22px}
 }
 
+
+/* Mobile-first table cards and adaptive layout refinement */
+@media(max-width:700px){
+  .responsive-data-table{display:block!important;width:100%!important;min-width:0!important;white-space:normal!important;border-collapse:separate!important;border-spacing:0 9px!important}
+  .responsive-data-table thead{display:none!important}
+  .responsive-data-table tbody{display:grid!important;gap:9px!important;width:100%}
+  .responsive-data-table tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #132b4308}
+  .responsive-data-table tbody td{display:flex!important;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;min-width:0;padding:9px 10px!important;border-bottom:1px solid #edf1f5!important;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere;font-size:11px}
+  .responsive-data-table tbody td:last-child{border-bottom:0!important}
+  .responsive-data-table tbody td:before{content:attr(data-label);flex:0 0 38%;max-width:38%;text-align:left;color:var(--muted);font-size:10px;font-weight:750;overflow-wrap:anywhere}
+  .responsive-data-table tbody td.row-actions{justify-content:flex-end;flex-wrap:wrap}
+  .responsive-data-table tbody td.row-actions:before{margin-right:auto}
+  .responsive-data-table tbody td .pill{white-space:normal}
+  .responsive-data-table tbody td b{overflow-wrap:anywhere}
+  .table-wrap:has(.responsive-data-table){overflow:visible}
+  .panel-head .btn{max-width:100%}
+  .activity-detail-card .table-wrap{overflow-x:auto}
+  .activity-detail-card table{display:table!important;width:max-content!important;min-width:610px!important;white-space:normal!important}
+  .activity-detail-card table thead{display:table-header-group!important}
+  .activity-detail-card table tbody{display:table-row-group!important}
+  .activity-detail-card table tr{display:table-row!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .activity-detail-card table th,.activity-detail-card table td{display:table-cell!important;width:auto!important;text-align:left!important}
+  .activity-detail-card table td:before{content:none!important}
+}
+@media(max-width:420px){
+  .responsive-data-table tbody td{padding:8px!important;font-size:10px}
+  .responsive-data-table tbody td:before{flex-basis:34%;max-width:34%;font-size:9px}
+  .stat-icon{width:27px;height:27px}
+}
+@media(hover:none) and (pointer:coarse){
+  button,.btn,.nav button{min-height:40px}
+  .row-actions button{min-height:36px;padding:7px 8px}
+}
+
 </style></head>
 <body><div id="loginScreen" class="login-screen"><div class="login-card"><div class="login-brand"><div class="brand-icon">🏛️</div><h1>SIKADES</h1><p style="font-weight:800;color:#2673b8;letter-spacing:1.2px;margin:3px 0 7px">KKN 41 UNPAND</p><p id="loginSubtitle">Sistem Informasi Keuangan Desa</p></div><form id="loginForm"><div id="firstAccountFields" class="hidden"><div class="field"><label>Nama Lengkap</label><input id="firstAccountName" autocomplete="name" placeholder="Masukkan nama lengkap"></div></div><div class="field"><label>Username</label><input id="loginUsername" autocomplete="username" required placeholder="Masukkan username"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan password"></div><div id="loginError" class="login-error"></div><button class="btn" id="loginSubmit" type="submit">Masuk ke Aplikasi</button></form><form id="registerForm" class="hidden"><div class="field"><label>Nama Lengkap</label><input id="registerName" autocomplete="name" required placeholder="Masukkan nama lengkap"></div><div class="field"><label>Username</label><input id="registerUsername" autocomplete="username" required minlength="3" maxlength="30" placeholder="Buat username"></div><div class="field"><label>Password</label><input id="registerPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Buat password (minimal 6 karakter)"></div><div class="field"><label>Konfirmasi Password</label><input id="registerConfirm" type="password" autocomplete="new-password" required minlength="6" placeholder="Ulangi password"></div><div id="registerError" class="login-error"></div><button class="btn green" type="submit">Daftar Akun</button></form><button type="button" class="btn secondary" id="registerToggle" style="width:100%;margin-top:10px">Belum punya akun? Daftar Akun</button><div id="firstSetupHint" class="muted" style="font-size:10px;margin-top:14px;text-align:center"></div></div></div><div class="app" id="mainApp" style="display:none">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">🏛️</div><div><b>SIKADES</b><small>KKN 41 UNPAND</small></div></div>
@@ -142,7 +176,7 @@ function log(action,detail){data.audit.unshift({id:id(),date:new Date().toLocale
 function sum(type){return data.transactions.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount||0),0)}
 function balance(){return sum('in')-sum('out')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function table(headers,rows,empty='Belum ada data.'){if(!rows.length)return '<div class="empty">'+empty+'</div>';return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
+function table(headers,rows,empty='Belum ada data.'){if(!rows.length)return '<div class="empty">'+empty+'</div>';const labeledRows=rows.map(row=>{let i=0;return row.replace(/<td(?=[\\s>])/g,()=>'<td data-label="'+esc(headers[i++]||'')+'"')});return '<table class="responsive-data-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+labeledRows.join('')+'</tbody></table>'}
 function stat(label,value,icon,sub){return '<div class="card stat"><div class="stat-top"><span>'+label+'</span><span class="stat-icon">'+icon+'</span></div><strong>'+value+'</strong><small>'+sub+'</small></div>'}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let title={dashboard:'Dashboard',transactions:'Transaksi',cash:'Kas & Bank',activities:'Kegiatan & Anggaran',members:'Anggota',dues:'Iuran Kas',reports:'Laporan',audit:'Riwayat Aktivitas',users:'Pengguna & Akun'}[p];document.getElementById('topTitle').textContent=title;document.getElementById('sidebar').classList.remove('open');renderAll()}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
